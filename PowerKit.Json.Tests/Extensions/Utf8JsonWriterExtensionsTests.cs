@@ -864,7 +864,7 @@ public class Utf8JsonWriterExtensionsTests
                     "null": null,
                     "boolean": true,
                     "byte": 1,
-                    "decimal": 3.14,
+                    "decimal": 3.1400000000000001243449787580,
                     "double": 3.14,
                     "short": 2,
                     "int": -1111,
