@@ -20,8 +20,7 @@ public static class AssemblyExtensions
         /// </summary>
         public void ExtractManifestResource(string resourceName, string filePath)
         {
-            using var source =
-                assembly.GetManifestResourceStream(resourceName)
+            using var source = assembly.GetManifestResourceStream(resourceName)
                 ?? throw new MissingManifestResourceException(
                     $"Failed to find resource '{resourceName}'."
                 );
@@ -42,8 +41,7 @@ public static class AssemblyExtensions
             CancellationToken cancellationToken = default
         )
         {
-            using var source =
-                assembly.GetManifestResourceStream(resourceName)
+            using var source = assembly.GetManifestResourceStream(resourceName)
                 ?? throw new MissingManifestResourceException(
                     $"Failed to find resource '{resourceName}'."
                 );
@@ -61,8 +59,7 @@ public static class AssemblyExtensions
         /// </summary>
         public string GetManifestResourceString(string resourceName, Encoding encoding)
         {
-            using var stream =
-                assembly.GetManifestResourceStream(resourceName)
+            using var stream = assembly.GetManifestResourceStream(resourceName)
                 ?? throw new MissingManifestResourceException(
                     $"Failed to find resource '{resourceName}'."
                 );
@@ -89,8 +86,7 @@ public static class AssemblyExtensions
             CancellationToken cancellationToken = default
         )
         {
-            using var stream =
-                assembly.GetManifestResourceStream(resourceName)
+            using var stream = assembly.GetManifestResourceStream(resourceName)
                 ?? throw new MissingManifestResourceException(
                     $"Failed to find resource '{resourceName}'."
                 );

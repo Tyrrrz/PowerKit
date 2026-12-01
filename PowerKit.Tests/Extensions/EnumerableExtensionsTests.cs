@@ -61,10 +61,7 @@ public class EnumerableExtensionsTests
     public void ElementAtOrNull_Test()
     {
         // Act & assert
-        new[] { 10, 20, 30 }
-            .ElementAtOrNull(1)
-            .Should()
-            .Be(20);
+        new[] { 10, 20, 30 }.ElementAtOrNull(1).Should().Be(20);
         new[] { 10, 20, 30 }.ElementAtOrNull(0).Should().Be(10);
         new[] { 10, 20, 30 }.ElementAtOrNull(10).Should().BeNull();
         new[] { 10, 20, 30 }.ElementAtOrNull(-1).Should().BeNull();
@@ -75,10 +72,7 @@ public class EnumerableExtensionsTests
     public void FirstOrNull_Test()
     {
         // Act & assert
-        new[] { 5, 10, 15 }
-            .FirstOrNull()
-            .Should()
-            .Be(5);
+        new[] { 5, 10, 15 }.FirstOrNull().Should().Be(5);
         new[] { 42 }.FirstOrNull().Should().Be(42);
         Array.Empty<int>().FirstOrNull().Should().BeNull();
     }
@@ -87,10 +81,7 @@ public class EnumerableExtensionsTests
     public void LastOrNull_Test()
     {
         // Act & assert
-        new[] { 5, 10, 15 }
-            .LastOrNull()
-            .Should()
-            .Be(15);
+        new[] { 5, 10, 15 }.LastOrNull().Should().Be(15);
         new[] { 42 }.LastOrNull().Should().Be(42);
         Array.Empty<int>().LastOrNull().Should().BeNull();
     }

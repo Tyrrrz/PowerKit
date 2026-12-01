@@ -16,17 +16,13 @@ public static class StringExtensions
         /// Replaces each character using the replacement produced by the provided selector.
         /// </summary>
         public string Replace(Func<char, char> getReplacement) =>
-            string.Create(
-                str.Length,
-                (str, getReplacement),
-                static (chars, source) =>
+            string.Create(str.Length, (str, getReplacement), static (chars, source) =>
+            {
+                foreach (var (i, ch) in source.str.Index())
                 {
-                    foreach (var (i, ch) in source.str.Index())
-                    {
-                        chars[i] = source.getReplacement(ch);
-                    }
+                    chars[i] = source.getReplacement(ch);
                 }
-            );
+            });
 
         /// <summary>
         /// Replaces each whitespace character using the replacement produced by the provided selector.
@@ -50,17 +46,13 @@ public static class StringExtensions
                 return str;
             }
 
-            return string.Create(
-                str.Length,
-                str,
-                static (chars, source) =>
+            return string.Create(str.Length, str, static (chars, source) =>
+            {
+                for (var i = 0; i < source.Length; i++)
                 {
-                    for (var i = 0; i < source.Length; i++)
-                    {
-                        chars[i] = source[source.Length - 1 - i];
-                    }
+                    chars[i] = source[source.Length - 1 - i];
                 }
-            );
+            });
         }
 
         /// <summary>

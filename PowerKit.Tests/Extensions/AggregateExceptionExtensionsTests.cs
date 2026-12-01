@@ -14,10 +14,7 @@ public class AggregateExceptionExtensionsTests
         var inner = new Exception("only");
 
         // Act & assert
-        new AggregateException(inner)
-            .TryGetSingle()
-            .Should()
-            .BeSameAs(inner);
+        new AggregateException(inner).TryGetSingle().Should().BeSameAs(inner);
     }
 
     [Fact]

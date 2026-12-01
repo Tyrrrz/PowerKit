@@ -21,9 +21,7 @@ public class HttpClientExtensionsTests
         await http.DownloadAsync("https://example.com", tempFile.Path);
 
         // Assert
-        new FileInfo(tempFile.Path)
-            .Length.Should()
-            .BeGreaterThan(0);
+        new FileInfo(tempFile.Path).Length.Should().BeGreaterThan(0);
     }
 
     [Fact]

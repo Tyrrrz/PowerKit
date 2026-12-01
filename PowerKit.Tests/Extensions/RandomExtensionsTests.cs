@@ -103,9 +103,7 @@ public class RandomExtensionsTests
         }
 
         // Assert
-        ((double)trueCount / iterations)
-            .Should()
-            .BeApproximately(0.5, 0.05);
+        ((double)trueCount / iterations).Should().BeApproximately(0.5, 0.05);
     }
 
     [Fact]
@@ -124,9 +122,7 @@ public class RandomExtensionsTests
         }
 
         // Assert
-        ((double)trueCount / iterations)
-            .Should()
-            .BeApproximately(0.25, 0.05);
+        ((double)trueCount / iterations).Should().BeApproximately(0.25, 0.05);
     }
 
     [Fact]
@@ -145,9 +141,7 @@ public class RandomExtensionsTests
         }
 
         // Assert
-        ((double)trueCount / iterations)
-            .Should()
-            .BeApproximately(0.25, 0.05);
+        ((double)trueCount / iterations).Should().BeApproximately(0.25, 0.05);
     }
 
     [Fact]
