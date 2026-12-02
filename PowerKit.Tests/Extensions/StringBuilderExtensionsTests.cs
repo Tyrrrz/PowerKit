@@ -1,13 +1,12 @@
 using System.Text;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class StringBuilderExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AppendIfNotEmpty_Test()
     {
         // Act & assert
@@ -16,7 +15,7 @@ public class StringBuilderExtensionsTests
         new StringBuilder("a").AppendIfNotEmpty(',').Append("b").ToString().Should().Be("a,b");
     }
 
-    [Fact]
+    [Test]
     public void Trim_Test()
     {
         // Act & assert

@@ -4,13 +4,12 @@ using System.Text.Json;
 using AwesomeAssertions;
 using PowerKit.Json.Extensions;
 using PowerKit.Json.Tests.Utils;
-using Xunit;
 
 namespace PowerKit.Json.Tests.Extensions;
 
 public class Utf8JsonWriterExtensionsTests
 {
-    [Fact]
+    [Test]
     public void WriteBoolean_Actual_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteBoolean_Null_Test()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Byte_Actual_Test()
     {
         // Arrange
@@ -82,7 +81,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Byte_Null_Test()
     {
         // Arrange
@@ -106,7 +105,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Decimal_Actual_Test()
     {
         // Arrange
@@ -130,7 +129,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Decimal_Null_Test()
     {
         // Arrange
@@ -154,7 +153,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Double_Actual_Test()
     {
         // Arrange
@@ -178,7 +177,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Double_Null_Test()
     {
         // Arrange
@@ -202,7 +201,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Float_Actual_Test()
     {
         // Arrange
@@ -226,7 +225,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Float_Null_Test()
     {
         // Arrange
@@ -250,7 +249,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Short_Actual_Test()
     {
         // Arrange
@@ -274,7 +273,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Short_Null_Test()
     {
         // Arrange
@@ -298,7 +297,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Int_Actual_Test()
     {
         // Arrange
@@ -322,7 +321,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Int_Null_Test()
     {
         // Arrange
@@ -346,7 +345,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Long_Actual_Test()
     {
         // Arrange
@@ -370,7 +369,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_Long_Null_Test()
     {
         // Arrange
@@ -394,7 +393,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_SByte_Actual_Test()
     {
         // Arrange
@@ -418,7 +417,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_SByte_Null_Test()
     {
         // Arrange
@@ -442,7 +441,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_UShort_Actual_Test()
     {
         // Arrange
@@ -466,7 +465,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_UShort_Null_Test()
     {
         // Arrange
@@ -490,7 +489,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_UInt_Actual_Test()
     {
         // Arrange
@@ -514,7 +513,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_UInt_Null_Test()
     {
         // Arrange
@@ -538,7 +537,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_ULong_Actual_Test()
     {
         // Arrange
@@ -562,7 +561,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteNumber_ULong_Null_Test()
     {
         // Arrange
@@ -586,7 +585,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_Guid_Actual_Test()
     {
         // Arrange
@@ -610,7 +609,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_Guid_Null_Test()
     {
         // Arrange
@@ -634,7 +633,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_DateTime_Actual_Test()
     {
         // Arrange
@@ -658,7 +657,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_DateTime_Null_Test()
     {
         // Arrange
@@ -682,7 +681,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_DateTimeOffset_Actual_Test()
     {
         // Arrange
@@ -706,7 +705,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void WriteString_DateTimeOffset_Null_Test()
     {
         // Arrange
@@ -730,7 +729,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Write_Null_Test()
     {
         // Arrange
@@ -754,7 +753,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Write_Number_Test()
     {
         // Arrange
@@ -778,7 +777,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Write_String_Test()
     {
         // Arrange
@@ -802,7 +801,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Write_Dictionary_Test()
     {
         // Arrange
@@ -905,7 +904,7 @@ public class Utf8JsonWriterExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void Write_UnknownType_Test()
     {
         // Arrange

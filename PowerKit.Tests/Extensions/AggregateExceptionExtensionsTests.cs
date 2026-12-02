@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class AggregateExceptionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void TryGetSingle_Test()
     {
         // Arrange
@@ -17,7 +16,7 @@ public class AggregateExceptionExtensionsTests
         new AggregateException(inner).TryGetSingle().Should().BeSameAs(inner);
     }
 
-    [Fact]
+    [Test]
     public void TryGetSingle_Multiple_Test()
     {
         // Act & assert
@@ -27,7 +26,7 @@ public class AggregateExceptionExtensionsTests
             .BeNull();
     }
 
-    [Fact]
+    [Test]
     public void TryGetSingle_Nested_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class AggregateExceptionExtensionsTests
             .BeSameAs(leaf);
     }
 
-    [Fact]
+    [Test]
     public void TryGetSingle_NestedMultiple_Test()
     {
         // Act & assert

@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class ExceptionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetSelfAndDescendants_Test()
     {
         // Arrange
@@ -17,7 +16,7 @@ public class ExceptionExtensionsTests
         ex.GetSelfAndDescendants().Should().Equal(ex);
     }
 
-    [Fact]
+    [Test]
     public void GetSelfAndDescendants_Chain_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class ExceptionExtensionsTests
         outer.GetSelfAndDescendants().Should().Equal(outer, inner);
     }
 
-    [Fact]
+    [Test]
     public void GetSelfAndDescendants_DeepChain_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class ExceptionExtensionsTests
         root.GetSelfAndDescendants().Should().Equal(root, middle, leaf);
     }
 
-    [Fact]
+    [Test]
     public void GetSelfAndDescendants_Aggregate_Test()
     {
         // Arrange
@@ -52,7 +51,7 @@ public class ExceptionExtensionsTests
         aggregate.GetSelfAndDescendants().Should().Equal(aggregate, inner1, inner2);
     }
 
-    [Fact]
+    [Test]
     public void GetSelfAndDescendants_NestedAggregate_Test()
     {
         // Arrange

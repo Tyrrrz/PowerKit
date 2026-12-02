@@ -6,13 +6,12 @@ using System.Text;
 using System.Text.Json;
 using AwesomeAssertions;
 using PowerKit.Json.Extensions;
-using Xunit;
 
 namespace PowerKit.Json.Tests.Extensions;
 
 public class JsonElementExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetPropertyOrNull_Test()
     {
         // Arrange
@@ -32,7 +31,7 @@ public class JsonElementExtensionsTests
         child?.GetInt32().Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetPropertyOrNull_Undefined_Test()
     {
         // Arrange
@@ -51,7 +50,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetPropertyOrNull_Null_Test()
     {
         // Arrange
@@ -70,7 +69,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetPropertyOrNull_NotObject_Test()
     {
         // Arrange
@@ -91,7 +90,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByIndexOrNull_Test()
     {
         // Arrange
@@ -113,7 +112,7 @@ public class JsonElementExtensionsTests
         child?.GetInt32().Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void GetByIndexOrNull_OutOfBounds_Test()
     {
         // Arrange
@@ -134,7 +133,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByIndexOrNull_Null_Test()
     {
         // Arrange
@@ -155,7 +154,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByIndexOrNull_NotArray_Test()
     {
         // Arrange
@@ -174,7 +173,7 @@ public class JsonElementExtensionsTests
         child.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void EnumerateArrayOrEmpty_Test()
     {
         // Arrange
@@ -195,7 +194,7 @@ public class JsonElementExtensionsTests
         count.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void EnumerateArrayOrEmpty__NotArray_Test()
     {
         // Arrange
@@ -212,7 +211,7 @@ public class JsonElementExtensionsTests
         count.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void EnumerateObjectOrEmpty_Test()
     {
         // Arrange
@@ -232,7 +231,7 @@ public class JsonElementExtensionsTests
         count.Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void EnumerateObjectOrEmpty__NotObject_Test()
     {
         // Arrange
@@ -253,7 +252,7 @@ public class JsonElementExtensionsTests
         count.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanOrNull_Positive_True_Test()
     {
         // Arrange
@@ -266,7 +265,7 @@ public class JsonElementExtensionsTests
         value.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanOrNull_Positive_False_Test()
     {
         // Arrange
@@ -279,7 +278,7 @@ public class JsonElementExtensionsTests
         value.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanOrNull_Null_Test()
     {
         // Arrange
@@ -292,7 +291,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanOrNull_NotBoolean_Test()
     {
         // Arrange
@@ -305,7 +304,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -318,7 +317,7 @@ public class JsonElementExtensionsTests
         value.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -331,7 +330,7 @@ public class JsonElementExtensionsTests
         value.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void GetBooleanCoerced_Test()
     {
         // Arrange
@@ -344,7 +343,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetByteOrNull_Test()
     {
         // Arrange
@@ -357,7 +356,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetByteOrNull_Null_Test()
     {
         // Arrange
@@ -370,7 +369,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByteOrNull_NotNumber_Test()
     {
         // Arrange
@@ -383,7 +382,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByteOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -396,7 +395,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetByteCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -409,7 +408,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetByteCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -422,7 +421,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetByteCoerced_Test()
     {
         // Arrange
@@ -435,7 +434,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalOrNull_Test()
     {
         // Arrange
@@ -448,7 +447,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalOrNull_Null_Test()
     {
         // Arrange
@@ -461,7 +460,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalOrNull_NotNumber_Test()
     {
         // Arrange
@@ -474,7 +473,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -487,7 +486,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -500,7 +499,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -513,7 +512,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetDecimalCoerced_Test()
     {
         // Arrange
@@ -526,7 +525,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleOrNull_Test()
     {
         // Arrange
@@ -539,7 +538,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11);
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleOrNull_Null_Test()
     {
         // Arrange
@@ -552,7 +551,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleOrNull_NotNumber_Test()
     {
         // Arrange
@@ -565,7 +564,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -578,7 +577,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11);
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -591,7 +590,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11);
     }
 
-    [Fact]
+    [Test]
     public void GetDoubleCoerced_Test()
     {
         // Arrange
@@ -604,7 +603,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetSingleOrNull_Test()
     {
         // Arrange
@@ -617,7 +616,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11f);
     }
 
-    [Fact]
+    [Test]
     public void GetSingleOrNull_Null_Test()
     {
         // Arrange
@@ -630,7 +629,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetSingleOrNull_NotNumber_Test()
     {
         // Arrange
@@ -643,7 +642,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetSingleCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -656,7 +655,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11f);
     }
 
-    [Fact]
+    [Test]
     public void GetSingleCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -669,7 +668,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13.11f);
     }
 
-    [Fact]
+    [Test]
     public void GetSingleCoerced_Test()
     {
         // Arrange
@@ -682,7 +681,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetInt16OrNull_Test()
     {
         // Arrange
@@ -695,7 +694,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt16OrNull_Null_Test()
     {
         // Arrange
@@ -708,7 +707,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt16OrNull_NotNumber_Test()
     {
         // Arrange
@@ -721,7 +720,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt16OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -734,7 +733,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt16Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -747,7 +746,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt16Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -760,7 +759,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt16Coerced_Test()
     {
         // Arrange
@@ -773,7 +772,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetInt32OrNull_Test()
     {
         // Arrange
@@ -786,7 +785,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt32OrNull_Null_Test()
     {
         // Arrange
@@ -799,7 +798,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt32OrNull_NotNumber_Test()
     {
         // Arrange
@@ -812,7 +811,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt32OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -825,7 +824,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt32Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -838,7 +837,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt32Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -851,7 +850,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt32Coerced_Test()
     {
         // Arrange
@@ -864,7 +863,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetInt64OrNull_Test()
     {
         // Arrange
@@ -877,7 +876,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt64OrNull_Null_Test()
     {
         // Arrange
@@ -890,7 +889,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt64OrNull_NotNumber_Test()
     {
         // Arrange
@@ -903,7 +902,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt64OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -916,7 +915,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetInt64Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -929,7 +928,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt64Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -942,7 +941,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetInt64Coerced_Test()
     {
         // Arrange
@@ -955,7 +954,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetSByteOrNull_Test()
     {
         // Arrange
@@ -968,7 +967,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetSByteOrNull_Null_Test()
     {
         // Arrange
@@ -981,7 +980,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetSByteOrNull_NotNumber_Test()
     {
         // Arrange
@@ -994,7 +993,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetSByteOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1007,7 +1006,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetSByteCoerced_Positive_Direct_Test()
     {
         // Arrange
@@ -1020,7 +1019,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetSByteCoerced_Positive_FromString_Test()
     {
         // Arrange
@@ -1033,7 +1032,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetSByteCoerced_Test()
     {
         // Arrange
@@ -1046,7 +1045,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16OrNull_Test()
     {
         // Arrange
@@ -1059,7 +1058,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16OrNull_Null_Test()
     {
         // Arrange
@@ -1072,7 +1071,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16OrNull_NotNumber_Test()
     {
         // Arrange
@@ -1085,7 +1084,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1098,7 +1097,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -1111,7 +1110,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -1124,7 +1123,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt16Coerced_Test()
     {
         // Arrange
@@ -1137,7 +1136,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32OrNull_Test()
     {
         // Arrange
@@ -1150,7 +1149,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32OrNull_Null_Test()
     {
         // Arrange
@@ -1163,7 +1162,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32OrNull_NotNumber_Test()
     {
         // Arrange
@@ -1176,7 +1175,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1189,7 +1188,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -1202,7 +1201,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -1215,7 +1214,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt32Coerced_Test()
     {
         // Arrange
@@ -1228,7 +1227,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64OrNull_Test()
     {
         // Arrange
@@ -1241,7 +1240,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64OrNull_Null_Test()
     {
         // Arrange
@@ -1254,7 +1253,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64OrNull_NotNumber_Test()
     {
         // Arrange
@@ -1267,7 +1266,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1280,7 +1279,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64Coerced_Positive_Direct_Test()
     {
         // Arrange
@@ -1293,7 +1292,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64Coerced_Positive_FromString_Test()
     {
         // Arrange
@@ -1306,7 +1305,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(13);
     }
 
-    [Fact]
+    [Test]
     public void GetUInt64Coerced_Test()
     {
         // Arrange
@@ -1319,7 +1318,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetStringOrNull_Test()
     {
         // Arrange
@@ -1332,7 +1331,7 @@ public class JsonElementExtensionsTests
         value.Should().Be("foo");
     }
 
-    [Fact]
+    [Test]
     public void GetStringOrNull_Null_Test()
     {
         // Arrange
@@ -1345,7 +1344,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetStringOrNull_NotString_Test()
     {
         // Arrange
@@ -1358,7 +1357,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetNonNullString_Test()
     {
         // Arrange
@@ -1371,7 +1370,7 @@ public class JsonElementExtensionsTests
         value.Should().Be("foo");
     }
 
-    [Fact]
+    [Test]
     public void GetNonNullString__Null_Test()
     {
         // Arrange
@@ -1384,7 +1383,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonNullString__NotString_Test()
     {
         // Arrange
@@ -1397,7 +1396,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonEmptyString_Test()
     {
         // Arrange
@@ -1410,7 +1409,7 @@ public class JsonElementExtensionsTests
         value.Should().Be("foo");
     }
 
-    [Fact]
+    [Test]
     public void GetNonEmptyString__Null_Test()
     {
         // Arrange
@@ -1423,7 +1422,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonEmptyString__NotString_Test()
     {
         // Arrange
@@ -1436,7 +1435,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonEmptyString__EmptyString_Test()
     {
         // Arrange
@@ -1449,7 +1448,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonWhiteSpaceString_Test()
     {
         // Arrange
@@ -1462,7 +1461,7 @@ public class JsonElementExtensionsTests
         value.Should().Be("foo");
     }
 
-    [Fact]
+    [Test]
     public void GetNonWhiteSpaceString__Null_Test()
     {
         // Arrange
@@ -1475,7 +1474,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonWhiteSpaceString__NotString_Test()
     {
         // Arrange
@@ -1488,7 +1487,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonWhiteSpaceString__EmptyString_Test()
     {
         // Arrange
@@ -1501,7 +1500,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetNonWhiteSpaceString__WhiteSpaceString_Test()
     {
         // Arrange
@@ -1514,7 +1513,7 @@ public class JsonElementExtensionsTests
         act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void GetGuidOrNull_Test()
     {
         // Arrange
@@ -1527,7 +1526,7 @@ public class JsonElementExtensionsTests
         value.Should().Be(Guid.Parse("b2567a71-6966-49b1-8976-ad3f4e397b05"));
     }
 
-    [Fact]
+    [Test]
     public void GetGuidOrNull_Null_Test()
     {
         // Arrange
@@ -1540,7 +1539,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetGuidOrNull_NotString_Test()
     {
         // Arrange
@@ -1553,7 +1552,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetGuidOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1566,7 +1565,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOrNull_Test()
     {
         // Arrange
@@ -1587,7 +1586,7 @@ public class JsonElementExtensionsTests
             );
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOrNull_Null_Test()
     {
         // Arrange
@@ -1600,7 +1599,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOrNull_NotString_Test()
     {
         // Arrange
@@ -1613,7 +1612,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1626,7 +1625,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOffsetOrNull_Test()
     {
         // Arrange
@@ -1641,7 +1640,7 @@ public class JsonElementExtensionsTests
             .Be(DateTimeOffset.Parse("2014-01-01T23:28:56.782Z", CultureInfo.InvariantCulture));
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOffsetOrNull_Null_Test()
     {
         // Arrange
@@ -1654,7 +1653,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOffsetOrNull_NotString_Test()
     {
         // Arrange
@@ -1667,7 +1666,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetDateTimeOffsetOrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1680,7 +1679,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetBytesFromBase64OrNull_Test()
     {
         // Arrange
@@ -1693,7 +1692,7 @@ public class JsonElementExtensionsTests
         value.Should().Equal(Encoding.UTF8.GetBytes("foo"));
     }
 
-    [Fact]
+    [Test]
     public void GetBytesFromBase64OrNull_Null_Test()
     {
         // Arrange
@@ -1706,7 +1705,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetBytesFromBase64OrNull_NotString_Test()
     {
         // Arrange
@@ -1719,7 +1718,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void GetBytesFromBase64OrNull_NotConvertible_Test()
     {
         // Arrange
@@ -1732,7 +1731,7 @@ public class JsonElementExtensionsTests
         value.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Test()
     {
         // Act
@@ -1747,7 +1746,7 @@ public class JsonElementExtensionsTests
         json?.GetProperty("foo").GetString().Should().Be("bar");
     }
 
-    [Fact]
+    [Test]
     public void TryParse_Invalid_Test()
     {
         // Act
@@ -1761,7 +1760,7 @@ public class JsonElementExtensionsTests
         json.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void FromDictionary_Test()
     {
         // Arrange

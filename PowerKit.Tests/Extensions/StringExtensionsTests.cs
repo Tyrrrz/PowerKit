@@ -2,13 +2,12 @@ using System;
 using System.Text;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class StringExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Replace_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class StringExtensionsTests
         "".Replace(ch => ch).Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void ReplaceWhiteSpace_Test()
     {
         // Act & assert
@@ -28,7 +27,7 @@ public class StringExtensionsTests
         "".ReplaceWhiteSpace('_').Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void Reverse_Test()
     {
         // Act & assert
@@ -38,7 +37,7 @@ public class StringExtensionsTests
         "".Reverse().Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void SeparateWords_Test()
     {
         // Act & assert
@@ -50,7 +49,7 @@ public class StringExtensionsTests
         "FooBarBaz".SeparateWords('-').Should().Be("Foo-Bar-Baz");
     }
 
-    [Fact]
+    [Test]
     public void SubstringAfter_Test()
     {
         // Act & assert
@@ -59,7 +58,7 @@ public class StringExtensionsTests
         "hellox".SubstringAfter("x").Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void SubstringAfterLast_Test()
     {
         // Act & assert
@@ -68,7 +67,7 @@ public class StringExtensionsTests
         "a.b.c".SubstringAfterLast(".").Should().Be("c");
     }
 
-    [Fact]
+    [Test]
     public void SubstringUntil_Test()
     {
         // Act & assert
@@ -77,7 +76,7 @@ public class StringExtensionsTests
         "xhello".SubstringUntil("x").Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void SubstringUntilLast_Test()
     {
         // Act & assert
@@ -86,7 +85,7 @@ public class StringExtensionsTests
         "a.b.c".SubstringUntilLast(".").Should().Be("a.b");
     }
 
-    [Fact]
+    [Test]
     public void ToKebabCase_Test()
     {
         // Act & assert
@@ -97,7 +96,7 @@ public class StringExtensionsTests
         "".ToKebabCase().Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void ToSecureString_Test()
     {
         // Act & assert
@@ -118,7 +117,7 @@ public class StringExtensionsTests
         s3.IsReadOnly().Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void ToSnakeCase_Test()
     {
         // Act & assert
@@ -129,7 +128,7 @@ public class StringExtensionsTests
         "".ToSnakeCase().Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void TrimPrefix_Test()
     {
         // Act & assert
@@ -143,7 +142,7 @@ public class StringExtensionsTests
         "hello hello".TrimPrefix("hello").Should().Be(" hello");
     }
 
-    [Fact]
+    [Test]
     public void TrimSuffix_Test()
     {
         // Act & assert
@@ -157,7 +156,7 @@ public class StringExtensionsTests
         "hello hello".TrimSuffix("hello").Should().Be("hello ");
     }
 
-    [Fact]
+    [Test]
     public void Truncate_Test()
     {
         // Act & assert
@@ -166,7 +165,7 @@ public class StringExtensionsTests
         "hello".Truncate(3).Should().Be("hel");
     }
 
-    [Fact]
+    [Test]
     public void TruncateBytes_Test()
     {
         // Act & assert

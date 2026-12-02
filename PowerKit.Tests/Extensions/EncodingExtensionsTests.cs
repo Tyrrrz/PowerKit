@@ -1,13 +1,12 @@
 using System.Text;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class EncodingExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Utf8WithoutBom_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class EncodingExtensionsTests
         Encoding.UTF8.GetString(bytes).Should().Be(text);
     }
 
-    [Fact]
+    [Test]
     public void WithoutPreamble_Test()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class EncodingExtensionsTests
         result.GetString(result.GetBytes("hello")).Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void WithoutPreamble_WithoutPreamble_Test()
     {
         // Arrange
@@ -49,7 +48,7 @@ public class EncodingExtensionsTests
         result.Should().BeSameAs(encoding);
     }
 
-    [Fact]
+    [Test]
     public void WithoutPreamble_FallbackIsolation_Test()
     {
         // Arrange — wrap the shared UTF8 singleton (read-only)

@@ -1,12 +1,11 @@
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class ComparableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Clamp_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class ComparableExtensionsTests
         "banana".Clamp("apple", "cherry").Should().Be("banana");
     }
 
-    [Fact]
+    [Test]
     public void Max_Test()
     {
         // Act & assert
@@ -26,7 +25,7 @@ public class ComparableExtensionsTests
         4.Max(4).Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void Min_Test()
     {
         // Act & assert

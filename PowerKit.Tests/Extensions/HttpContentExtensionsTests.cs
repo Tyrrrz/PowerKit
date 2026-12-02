@@ -5,13 +5,12 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Gress;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class HttpContentExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task CopyToStreamAsync_Test()
     {
         // Arrange

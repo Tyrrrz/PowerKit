@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class Adler32Tests
 {
-    [Fact]
+    [Test]
     public void Hash_Stream_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class Adler32Tests
         hash.Should().Be(0x11E60398u);
     }
 
-    [Fact]
+    [Test]
     public void Hash_ByteArray_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class Adler32Tests
         hash.Should().Be(0x11E60398u);
     }
 
-    [Fact]
+    [Test]
     public void Hash_Span_Test()
     {
         // Arrange
@@ -46,7 +45,7 @@ public class Adler32Tests
         hash.Should().Be(0x11E60398u);
     }
 
-    [Fact]
+    [Test]
     public void Hash_EmptyData_Test()
     {
         // Act

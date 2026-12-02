@@ -3,13 +3,12 @@ using System.Diagnostics;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class ProcessExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task IsRunning_NotRunning_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class ProcessExtensionsTests
         Process.IsRunning(Environment.ProcessId).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task Start_Test()
     {
         // Act

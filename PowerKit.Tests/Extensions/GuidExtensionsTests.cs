@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class GuidExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ParseOrNull_Test()
     {
         // Act & assert
@@ -18,7 +17,7 @@ public class GuidExtensionsTests
         Guid.ParseOrNull(null).Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void ParseOrDefault_Test()
     {
         // Act & assert

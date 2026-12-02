@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class ReadOnlyDictionaryExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetValueOrNull_Test()
     {
         // Arrange

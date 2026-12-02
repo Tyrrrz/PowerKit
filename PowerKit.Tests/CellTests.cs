@@ -1,11 +1,10 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class CellTests
 {
-    [Fact]
+    [Test]
     public void TryOpen_Test()
     {
         // Arrange
@@ -21,7 +20,7 @@ public class CellTests
         cell.IsEmpty.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryOpen_Null_Test()
     {
         // Arrange
@@ -37,7 +36,7 @@ public class CellTests
         cell.IsEmpty.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryOpen_Unset_Test()
     {
         // Arrange
@@ -52,7 +51,7 @@ public class CellTests
         cell.IsEmpty.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TryOpen_Cleared_Test()
     {
         // Arrange
@@ -69,7 +68,7 @@ public class CellTests
         cell.IsEmpty.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void OpenOrDefault_Test()
     {
         // Arrange
@@ -85,7 +84,7 @@ public class CellTests
         valueOrFallback.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public void OpenOrDefault_Null_Test()
     {
         // Arrange
@@ -101,7 +100,7 @@ public class CellTests
         valueOrFallback.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void OpenOrDefault_Unset_Test()
     {
         // Arrange
@@ -116,7 +115,7 @@ public class CellTests
         valueOrFallback.Should().Be(99);
     }
 
-    [Fact]
+    [Test]
     public void OpenOrDefault_Cleared_Test()
     {
         // Arrange

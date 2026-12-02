@@ -3,13 +3,12 @@ using System.Linq;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class TextReaderExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task ReadLinesAsync_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class TextReaderExtensionsTests
         result.Should().Equal("line1", "line2", "line3");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadLinesAsync_Empty_Test()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class TextReaderExtensionsTests
         result.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task ReadLinesAsync_SingleLine_Test()
     {
         // Arrange

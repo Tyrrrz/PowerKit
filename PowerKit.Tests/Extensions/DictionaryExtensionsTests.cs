@@ -3,13 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class DictionaryExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetValueOrNull_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class DictionaryExtensionsTests
         source.GetValueOrNull("two").Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void ToDictionary_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class DictionaryExtensionsTests
         result.Should().Contain("one", 1).And.Contain("two", 2);
     }
 
-    [Fact]
+    [Test]
     public void ToDictionary_CustomComparer_Test()
     {
         // Arrange

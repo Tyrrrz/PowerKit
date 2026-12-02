@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using Gress;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class ProgressMuxerTests
 {
-    [Fact]
+    [Test]
     public void CreateInput_MultipleInputs_Test()
     {
         // Arrange
@@ -26,7 +25,7 @@ public class ProgressMuxerTests
         values[1].Should().BeApproximately(1.0, 1e-10);
     }
 
-    [Fact]
+    [Test]
     public void CreateInput_InvalidWeight_Test()
     {
         // Arrange

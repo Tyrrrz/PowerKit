@@ -2,7 +2,6 @@ using System;
 using System.Windows.Input;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -22,7 +21,7 @@ file class FakeCommand(Func<object?, bool>? canExecute = null, Action<object?>? 
 
 public class CommandExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ExecuteIfCan_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class CommandExtensionsTests
         executed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void ExecuteIfCan_CannotExecute_Test()
     {
         // Arrange

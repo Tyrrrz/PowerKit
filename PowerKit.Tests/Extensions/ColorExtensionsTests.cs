@@ -1,13 +1,12 @@
 using System.Drawing;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class ColorExtensionsTests
 {
-    [Fact]
+    [Test]
     public void FromAhsv_Test()
     {
         // Act & assert
@@ -22,7 +21,7 @@ public class ColorExtensionsTests
         Color.FromAhsv(128, 0, 1, 1).Should().Be(Color.FromArgb(128, 255, 0, 0));
     }
 
-    [Fact]
+    [Test]
     public void FromHsv_Test()
     {
         // Act & assert
@@ -36,7 +35,7 @@ public class ColorExtensionsTests
         Color.FromHsv(-240, 1, 1).Should().Be(Color.FromArgb(255, 0, 255, 0));
     }
 
-    [Fact]
+    [Test]
     public void FromAhsl_Test()
     {
         // Act & assert
@@ -51,7 +50,7 @@ public class ColorExtensionsTests
         Color.FromAhsl(128, 0, 1, 0.5).Should().Be(Color.FromArgb(128, 255, 0, 0));
     }
 
-    [Fact]
+    [Test]
     public void FromHsl_Test()
     {
         // Act & assert
@@ -65,7 +64,7 @@ public class ColorExtensionsTests
         Color.FromHsl(-240, 1, 0.5).Should().Be(Color.FromArgb(255, 0, 255, 0));
     }
 
-    [Fact]
+    [Test]
     public void ToHexString_Test()
     {
         // Act & assert
@@ -75,7 +74,7 @@ public class ColorExtensionsTests
         Color.FromArgb(255, 0xff, 0xff, 0xff).ToHexString().Should().Be("#FFFFFF");
     }
 
-    [Fact]
+    [Test]
     public void ToRgb_Test()
     {
         // Act & assert
@@ -85,7 +84,7 @@ public class ColorExtensionsTests
         Color.FromArgb(255, 0xff, 0xff, 0xff).ToRgb().Should().Be(0xffffff);
     }
 
-    [Fact]
+    [Test]
     public void WithAlpha_Test()
     {
         // Act & assert
@@ -96,7 +95,7 @@ public class ColorExtensionsTests
         Color.FromArgb(0, 0xff, 0xff, 0xff).WithAlpha(255).A.Should().Be(255);
     }
 
-    [Fact]
+    [Test]
     public void WithFullAlpha_Test()
     {
         // Act & assert

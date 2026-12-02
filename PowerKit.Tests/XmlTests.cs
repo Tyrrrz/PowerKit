@@ -1,11 +1,10 @@
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class XmlTests
 {
-    [Fact]
+    [Test]
     public void Escape_Test()
     {
         // Act & assert

@@ -2,13 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class ResizableSemaphoreTests
 {
-    [Fact]
+    [Test]
     public async Task AcquireAsync_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class ResizableSemaphoreTests
         using var access2 = await access2Task;
     }
 
-    [Fact]
+    [Test]
     public async Task AcquireAsync_Cancellation_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class ResizableSemaphoreTests
         await act.Should().ThrowAsync<OperationCanceledException>();
     }
 
-    [Fact]
+    [Test]
     public async Task AcquireAsync_Resized_Test()
     {
         // Arrange

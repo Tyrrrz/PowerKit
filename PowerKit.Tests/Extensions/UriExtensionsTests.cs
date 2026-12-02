@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class UriExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Domain_Test()
     {
         // Act & assert
@@ -15,7 +14,7 @@ public class UriExtensionsTests
         new Uri("http://foo.bar.baz").Domain.Should().Be("http://foo.bar.baz");
     }
 
-    [Fact]
+    [Test]
     public void TryGetFileName_WithFileName_Test()
     {
         // Act & assert

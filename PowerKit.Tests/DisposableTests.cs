@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class DisposableTests
 {
-    [Fact]
+    [Test]
     public void Create_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class DisposableTests
         invoked.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Create_Idempotent_Test()
     {
         // Arrange
@@ -38,7 +37,7 @@ public class DisposableTests
         count.Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void Merge_Test()
     {
         // Arrange
@@ -55,7 +54,7 @@ public class DisposableTests
         order.Should().Equal(0, 1, 2);
     }
 
-    [Fact]
+    [Test]
     public void Merge_Exception_Test()
     {
         // Arrange

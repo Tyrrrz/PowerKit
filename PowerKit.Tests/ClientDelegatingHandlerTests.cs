@@ -2,13 +2,12 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class ClientDelegatingHandlerTests
 {
-    [Fact]
+    [Test]
     public async Task SendAsync_Test()
     {
         // Arrange

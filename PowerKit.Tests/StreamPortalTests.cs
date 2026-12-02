@@ -1,13 +1,12 @@
 using System.IO;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class StreamPortalTests
 {
-    [Fact]
+    [Test]
     public void CreatePortal_AtCurrentPosition_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class StreamPortalTests
         portal.Position.Should().Be(2);
     }
 
-    [Fact]
+    [Test]
     public void CreatePortal_AtSpecifiedPosition_Test()
     {
         // Arrange
@@ -36,7 +35,7 @@ public class StreamPortalTests
         portal.Position.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void Jump_SeeksToPortalPositionAndRestoresOnDispose_Test()
     {
         // Arrange

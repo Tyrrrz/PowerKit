@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -40,7 +39,7 @@ file class FakeNotifyPropertyChanged : INotifyPropertyChanged
 
 public class NotifyPropertyChangedExtensionsTests
 {
-    [Fact]
+    [Test]
     public void WatchProperty_Test()
     {
         // Arrange
@@ -60,7 +59,7 @@ public class NotifyPropertyChangedExtensionsTests
         values.Should().Equal("initial", "hello", "hello");
     }
 
-    [Fact]
+    [Test]
     public void WatchProperties_Test()
     {
         // Arrange
@@ -84,7 +83,7 @@ public class NotifyPropertyChangedExtensionsTests
         callCount.Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void WatchAllProperties_Test()
     {
         // Arrange

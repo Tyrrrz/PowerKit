@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class RandomExtensionsTests
 {
-    [Fact]
+    [Test]
     public void NextDouble_MinMax_Test()
     {
         // Arrange
@@ -27,7 +26,7 @@ public class RandomExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void NextDouble_Max_Test()
     {
         // Arrange
@@ -47,7 +46,7 @@ public class RandomExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void NextSingle_MinMax_Test()
     {
         // Arrange
@@ -67,7 +66,7 @@ public class RandomExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void NextSingle_Max_Test()
     {
         // Arrange
@@ -87,7 +86,7 @@ public class RandomExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_Test()
     {
         // Arrange
@@ -106,7 +105,7 @@ public class RandomExtensionsTests
         ((double)trueCount / iterations).Should().BeApproximately(0.5, 0.05);
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_WithProbability_Test()
     {
         // Arrange
@@ -125,7 +124,7 @@ public class RandomExtensionsTests
         ((double)trueCount / iterations).Should().BeApproximately(0.25, 0.05);
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_WithProbability_Float_Test()
     {
         // Arrange
@@ -144,7 +143,7 @@ public class RandomExtensionsTests
         ((double)trueCount / iterations).Should().BeApproximately(0.25, 0.05);
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_AlwaysTrue_Test()
     {
         // Arrange
@@ -155,7 +154,7 @@ public class RandomExtensionsTests
             random.NextBoolean(1).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_AlwaysFalse_Test()
     {
         // Arrange
@@ -166,7 +165,7 @@ public class RandomExtensionsTests
             random.NextBoolean(0).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void NextBoolean_InvalidProbability_Test()
     {
         // Arrange

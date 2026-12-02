@@ -4,13 +4,12 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class HttpClientExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task DownloadAsync_Test()
     {
         // Arrange
@@ -24,7 +23,7 @@ public class HttpClientExtensionsTests
         new FileInfo(tempFile.Path).Length.Should().BeGreaterThan(0);
     }
 
-    [Fact]
+    [Test]
     public async Task HeadAsync_Test()
     {
         // Arrange

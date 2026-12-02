@@ -2,13 +2,12 @@ using System;
 using System.Linq;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class EnumerableExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ToSingletonEnumerable_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class EnumerableExtensionsTests
         ((string?)null).ToSingletonEnumerable().ToArray().Should().Equal((string?)null);
     }
 
-    [Fact]
+    [Test]
     public void WhereNotNull_Test()
     {
         // Act & assert
@@ -32,7 +31,7 @@ public class EnumerableExtensionsTests
         Array.Empty<string?>().WhereNotNull().Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void WhereNotNullOrEmpty_Test()
     {
         // Act & assert
@@ -47,7 +46,7 @@ public class EnumerableExtensionsTests
         Array.Empty<string?>().WhereNotNullOrEmpty().Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void WhereNotNullOrWhiteSpace_Test()
     {
         // Act & assert
@@ -57,7 +56,7 @@ public class EnumerableExtensionsTests
             .Equal("hello", "world");
     }
 
-    [Fact]
+    [Test]
     public void ElementAtOrNull_Test()
     {
         // Act & assert
@@ -68,7 +67,7 @@ public class EnumerableExtensionsTests
         Array.Empty<int>().ElementAtOrNull(0).Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void FirstOrNull_Test()
     {
         // Act & assert
@@ -77,7 +76,7 @@ public class EnumerableExtensionsTests
         Array.Empty<int>().FirstOrNull().Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void LastOrNull_Test()
     {
         // Act & assert

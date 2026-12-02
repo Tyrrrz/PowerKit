@@ -1,13 +1,12 @@
 using System.IO;
 using AwesomeAssertions;
 using PowerKit.Tests.Utils;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class MemoryReadStreamTests
 {
-    [Fact]
+    [Test]
     public void MemoryReadStream_Test()
     {
         // Arrange

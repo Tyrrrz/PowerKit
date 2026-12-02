@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class FunctionalExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Pipe_Test()
     {
         // Act & assert
@@ -15,7 +14,7 @@ public class FunctionalExtensionsTests
         "hello".Pipe(s => s.ToUpper()).Pipe(s => s + "!").Should().Be("HELLO!");
     }
 
-    [Fact]
+    [Test]
     public void NullIf_ReferenceType_Test()
     {
         // Act & assert
@@ -23,7 +22,7 @@ public class FunctionalExtensionsTests
         "world".NullIf(v => v == "hello").Should().Be("world");
     }
 
-    [Fact]
+    [Test]
     public void NullIf_Test()
     {
         // Act & assert
@@ -31,7 +30,7 @@ public class FunctionalExtensionsTests
         5.NullIf(v => v == 0).Should().Be(5);
     }
 
-    [Fact]
+    [Test]
     public void NullIfDefault_Test()
     {
         // Act & assert
@@ -41,7 +40,7 @@ public class FunctionalExtensionsTests
         Guid.NewGuid().NullIfDefault().Should().NotBeNull();
     }
 
-    [Fact]
+    [Test]
     public void NullIfEmpty_Test()
     {
         // Act & assert
@@ -50,7 +49,7 @@ public class FunctionalExtensionsTests
         "   ".NullIfEmpty().Should().Be("   ");
     }
 
-    [Fact]
+    [Test]
     public void NullIfWhiteSpace_Test()
     {
         // Act & assert
