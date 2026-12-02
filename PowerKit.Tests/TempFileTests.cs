@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class TempFileTests
 {
-    [Fact]
+    [Test]
     public void GeneratePath_Test()
     {
         // Act
@@ -17,7 +16,7 @@ public class TempFileTests
         File.Exists(path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Create_Test()
     {
         // Act
@@ -27,7 +26,7 @@ public class TempFileTests
         File.Exists(tempFile.Path).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Create_WithoutPreCreate_Test()
     {
         // Act
@@ -37,7 +36,7 @@ public class TempFileTests
         File.Exists(tempFile.Path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange
@@ -50,7 +49,7 @@ public class TempFileTests
         File.Exists(tempFile.Path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_AlreadyDeleted_Test()
     {
         // Arrange

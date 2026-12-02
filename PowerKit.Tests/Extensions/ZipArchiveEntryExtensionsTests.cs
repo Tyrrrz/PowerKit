@@ -4,7 +4,6 @@ using System.Text;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -13,7 +12,7 @@ public class ZipArchiveEntryExtensionsTests
     private static ZipArchive CreateArchive(ZipArchiveMode mode = ZipArchiveMode.Update) =>
         new(new MemoryStream(), mode, false);
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class ZipArchiveEntryExtensionsTests
         bytes.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_Test()
     {
         // Arrange
@@ -49,7 +48,7 @@ public class ZipArchiveEntryExtensionsTests
         bytes.Should().Equal(1, 2, 3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void ReadAllLines_Test()
     {
         // Arrange
@@ -70,7 +69,7 @@ public class ZipArchiveEntryExtensionsTests
         lines.Should().Equal("line1", "line2", "line3");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllLinesAsync_Test()
     {
         // Arrange
@@ -91,7 +90,7 @@ public class ZipArchiveEntryExtensionsTests
         lines.Should().Equal("line1", "line2", "line3");
     }
 
-    [Fact]
+    [Test]
     public void ReadAllText_Test()
     {
         // Arrange
@@ -110,7 +109,7 @@ public class ZipArchiveEntryExtensionsTests
         text.Should().Be("hello world");
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllTextAsync_Test()
     {
         // Arrange
@@ -129,7 +128,7 @@ public class ZipArchiveEntryExtensionsTests
         text.Should().Be("hello world");
     }
 
-    [Fact]
+    [Test]
     public void WriteAllBytes_Test()
     {
         // Arrange
@@ -146,7 +145,7 @@ public class ZipArchiveEntryExtensionsTests
         buffer.ToArray().Should().Equal(10, 20, 30);
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllBytesAsync_Test()
     {
         // Arrange
@@ -163,7 +162,7 @@ public class ZipArchiveEntryExtensionsTests
         buffer.ToArray().Should().Equal(10, 20, 30);
     }
 
-    [Fact]
+    [Test]
     public void WriteAllLines_Test()
     {
         // Arrange
@@ -181,7 +180,7 @@ public class ZipArchiveEntryExtensionsTests
         reader.ReadLine().Should().Be("line3");
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllLinesAsync_Test()
     {
         // Arrange
@@ -199,7 +198,7 @@ public class ZipArchiveEntryExtensionsTests
         reader.ReadLine().Should().Be("line3");
     }
 
-    [Fact]
+    [Test]
     public void WriteAllText_Test()
     {
         // Arrange
@@ -215,7 +214,7 @@ public class ZipArchiveEntryExtensionsTests
         reader.ReadToEnd().Should().Be("hello world");
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllTextAsync_Test()
     {
         // Arrange

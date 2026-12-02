@@ -1,13 +1,12 @@
 using System.Text.RegularExpressions;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class RegexExtensionsTests
 {
-    [Fact]
+    [Test]
     public void FromWildcardPattern_Test()
     {
         // Act & assert
@@ -35,7 +34,7 @@ public class RegexExtensionsTests
         Regex.FromWildcardPattern("(hello).*").IsMatch("hello.world").Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void FromWildcardPattern_WithOptions_Test()
     {
         // Act & assert

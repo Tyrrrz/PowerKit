@@ -2,7 +2,6 @@ using System;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -24,7 +23,7 @@ file class DisposableStub(Action onDispose) : IDisposable
 
 public class AsyncDisposableExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task ToAsyncDisposable_IAsyncDisposable_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class AsyncDisposableExtensionsTests
         asyncDisposeCalled.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task ToAsyncDisposable_IDisposable_Test()
     {
         // Arrange

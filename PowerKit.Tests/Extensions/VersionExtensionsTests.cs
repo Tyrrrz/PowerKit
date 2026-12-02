@@ -1,13 +1,12 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class VersionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ToSemanticString_Test()
     {
         new Version(1, 2).ToSemanticString().Should().Be("1.2.0");

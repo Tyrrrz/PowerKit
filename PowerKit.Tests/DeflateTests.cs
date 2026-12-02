@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class DeflateTests
 {
-    [Fact]
+    [Test]
     public void Compress_Decompress_Stream_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class DeflateTests
         decompressed.ToArray().Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public void Compress_Decompress_ByteArray_Test()
     {
         // Arrange
@@ -39,7 +38,7 @@ public class DeflateTests
         decompressed.Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public void Compress_Decompress_Span_Test()
     {
         // Arrange
@@ -53,7 +52,7 @@ public class DeflateTests
         decompressed.Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public void Compress_Decompress_EmptyData_Test()
     {
         // Arrange
@@ -67,7 +66,7 @@ public class DeflateTests
         decompressed.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void Compress_ProducesCompressedOutput_Test()
     {
         // Arrange

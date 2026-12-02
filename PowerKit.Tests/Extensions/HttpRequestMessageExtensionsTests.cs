@@ -2,13 +2,12 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class HttpRequestMessageExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Clone_Test()
     {
         // Arrange
@@ -26,7 +25,7 @@ public class HttpRequestMessageExtensionsTests
         clone.Content.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public async Task Clone_WithContent_Test()
     {
         // Arrange

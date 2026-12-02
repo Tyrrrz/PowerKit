@@ -1,13 +1,12 @@
 using System.Xml.Linq;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class XElementExtensionsTests
 {
-    [Fact]
+    [Test]
     public void StripNamespaces_Test()
     {
         // Arrange

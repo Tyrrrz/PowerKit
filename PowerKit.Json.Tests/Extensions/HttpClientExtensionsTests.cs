@@ -3,13 +3,12 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
 using PowerKit.Json.Extensions;
-using Xunit;
 
 namespace PowerKit.Json.Tests.Extensions;
 
 public class HttpClientExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task GetJsonAsync_Test()
     {
         // Arrange

@@ -1,12 +1,11 @@
 using System.IO;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class LockFileTests
 {
-    [Fact]
+    [Test]
     public void TryAcquire_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class LockFileTests
         File.Exists(tempFile.Path).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TryAcquire_AlreadyLocked_Test()
     {
         // Arrange
@@ -34,7 +33,7 @@ public class LockFileTests
         lockFile2.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void Dispose_Test()
     {
         // Arrange

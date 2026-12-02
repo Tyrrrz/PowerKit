@@ -3,7 +3,6 @@ using System.Reflection;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -15,7 +14,7 @@ public class AssemblyExtensionsTests
     // <RootNamespace>.<RelativePath> with path separators replaced by dots.
     private const string ResourceName = "PowerKit.Tests.TestData.TestResource.txt";
 
-    [Fact]
+    [Test]
     public void ExtractManifestResource_Test()
     {
         // Arrange
@@ -28,7 +27,7 @@ public class AssemblyExtensionsTests
         File.ReadAllText(tempFile.Path).Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public async Task ExtractManifestResourceAsync_Test()
     {
         // Arrange
@@ -41,7 +40,7 @@ public class AssemblyExtensionsTests
         (await File.ReadAllTextAsync(tempFile.Path)).Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void GetManifestResourceString_Test()
     {
         // Act
@@ -51,7 +50,7 @@ public class AssemblyExtensionsTests
         content.Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public async Task GetManifestResourceStringAsync_Test()
     {
         // Act
@@ -61,7 +60,7 @@ public class AssemblyExtensionsTests
         content.Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void TryGetVersionString_Test()
     {
         // Act

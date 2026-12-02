@@ -2,13 +2,12 @@ using System;
 using System.IO;
 using AwesomeAssertions;
 using PowerKit.Tests.Utils;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class MemoryWriteStreamTests
 {
-    [Fact]
+    [Test]
     public void MemoryWriteStream_Test()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class MemoryWriteStreamTests
         destination.ToArray().Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public void MemoryWriteStream_FlushTwice_Throws()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class MemoryWriteStreamTests
         seekable.Invoking(s => s.Flush()).Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void MemoryWriteStream_WriteAfterFlush_Throws()
     {
         // Arrange
@@ -59,7 +58,7 @@ public class MemoryWriteStreamTests
         seekable.Invoking(s => s.Write([4, 5, 6])).Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void MemoryWriteStream_FlushThenDispose_DoesNotThrow()
     {
         // Arrange

@@ -1,12 +1,11 @@
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class CharExtensionsTests
 {
-    [Fact]
+    [Test]
     public void Repeat_Test()
     {
         // Act & assert

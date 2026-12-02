@@ -4,13 +4,12 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Gress;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class StreamExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task CopyToAsync_AutoFlush_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class StreamExtensionsTests
         destination.ToArray().Should().Equal(data);
     }
 
-    [Fact]
+    [Test]
     public async Task CopyToAsync_Progress_Test()
     {
         // Arrange

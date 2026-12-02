@@ -1,13 +1,12 @@
 using System.Globalization;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class DoubleExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ParseOrNull_Test()
     {
         // Act & assert
@@ -17,7 +16,7 @@ public class DoubleExtensionsTests
         double.ParseOrNull(null).Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void ParseOrDefault_Test()
     {
         // Act & assert
@@ -28,7 +27,7 @@ public class DoubleExtensionsTests
         double.ParseOrDefault(null).Should().Be(0.0);
     }
 
-    [Fact]
+    [Test]
     public void Wrap_Test()
     {
         // Act & assert

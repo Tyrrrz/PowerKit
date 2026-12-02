@@ -1,13 +1,12 @@
 using System.Globalization;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class CultureInfoExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetParents_Test()
     {
         // Act & assert
@@ -21,7 +20,7 @@ public class CultureInfoExtensionsTests
         CultureInfo.InvariantCulture.GetParents().Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void GetSelfAndParents_Test()
     {
         // Act & assert

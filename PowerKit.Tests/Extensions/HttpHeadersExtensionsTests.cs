@@ -1,13 +1,12 @@
 using System.Net.Http;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class HttpHeadersExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetValuesOrEmpty_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class HttpHeadersExtensionsTests
         request.Headers.GetValuesOrEmpty("X-Multi").Should().Equal("foo", "bar");
     }
 
-    [Fact]
+    [Test]
     public void TryGetValue_Test()
     {
         // Arrange

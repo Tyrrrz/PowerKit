@@ -1,13 +1,12 @@
 using System.IO;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class PathExtensionsTests
 {
-    [Fact]
+    [Test]
     public void GetInvalidFileNameChars_Test()
     {
         // Act & assert
@@ -18,7 +17,7 @@ public class PathExtensionsTests
         Path.GetInvalidFileNameChars(false).Should().BeEquivalentTo(Path.GetInvalidFileNameChars());
     }
 
-    [Fact]
+    [Test]
     public void GetInvalidPathChars_Test()
     {
         // Act & assert
@@ -29,7 +28,7 @@ public class PathExtensionsTests
         Path.GetInvalidPathChars(false).Should().BeEquivalentTo(Path.GetInvalidPathChars());
     }
 
-    [Fact]
+    [Test]
     public void Normalize_Test()
     {
         // Act & assert
@@ -39,7 +38,7 @@ public class PathExtensionsTests
         Path.Normalize("/foo/bar").Should().Be(Path.GetFullPath("/foo/bar"));
     }
 
-    [Fact]
+    [Test]
     public void AreEqual_Test()
     {
         // Act & assert
@@ -54,7 +53,7 @@ public class PathExtensionsTests
         Path.AreEqual("/foo/Bar", "/foo/bar").Should().Be(System.OperatingSystem.IsWindows());
     }
 
-    [Fact]
+    [Test]
     public void EscapeFileName_Test()
     {
         // Act & assert

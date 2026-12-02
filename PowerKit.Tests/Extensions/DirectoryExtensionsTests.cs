@@ -3,13 +3,12 @@ using System.IO;
 using System.Runtime.Versioning;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class DirectoryExtensionsTests
 {
-    [Fact]
+    [Test]
     public void CheckWriteAccess_Test()
     {
         // Arrange
@@ -22,11 +21,12 @@ public class DirectoryExtensionsTests
         result.Should().BeTrue();
     }
 
-    [SkippableFact]
+    [Test]
     public void CheckWriteAccess_ReadOnly_Test()
     {
         // FileAttributes.ReadOnly removes write bits on Unix but has no effect on directories on Windows
-        Skip.If(OperatingSystem.IsWindows() || Environment.IsPrivilegedProcess);
+        if (OperatingSystem.IsWindows() || Environment.IsPrivilegedProcess)
+            Skip.Test("Not applicable in this environment.");
 
         // Arrange
         using var tempDir = TempDirectory.Create();
@@ -47,7 +47,7 @@ public class DirectoryExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Copy_Test()
     {
         // Arrange
@@ -63,7 +63,7 @@ public class DirectoryExtensionsTests
         File.ReadAllText(Path.Combine(destinationDirectory.Path, "file.txt")).Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void Copy_Nested_Test()
     {
         // Arrange
@@ -82,7 +82,7 @@ public class DirectoryExtensionsTests
             .Be("nested");
     }
 
-    [Fact]
+    [Test]
     public void Copy_Overwrite_Test()
     {
         // Arrange
@@ -99,7 +99,7 @@ public class DirectoryExtensionsTests
         File.ReadAllText(Path.Combine(destinationDirectory.Path, "file.txt")).Should().Be("new");
     }
 
-    [Fact]
+    [Test]
     public void Copy_NoOverwrite_Test()
     {
         // Arrange
@@ -116,7 +116,7 @@ public class DirectoryExtensionsTests
         act.Should().Throw<IOException>();
     }
 
-    [Fact]
+    [Test]
     public void Copy_Truncates_Test()
     {
         // Arrange
@@ -133,11 +133,12 @@ public class DirectoryExtensionsTests
         File.ReadAllText(Path.Combine(destinationDirectory.Path, "file.txt")).Should().Be("hi");
     }
 
-    [SkippableFact]
+    [Test]
     [UnsupportedOSPlatform("windows")]
     public void Copy_UnixFileMode_Test()
     {
-        Skip.If(OperatingSystem.IsWindows());
+        if (OperatingSystem.IsWindows())
+            Skip.Test("Not applicable in this environment.");
 
         // Arrange
         using var sourceDirectory = TempDirectory.Create();
@@ -165,7 +166,7 @@ public class DirectoryExtensionsTests
             .Be(File.GetUnixFileMode(sourceFilePath));
     }
 
-    [Fact]
+    [Test]
     public void CreateForFile_Test()
     {
         // Arrange
@@ -180,7 +181,7 @@ public class DirectoryExtensionsTests
         File.Exists(filePath).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Reset_Test()
     {
         // Arrange
@@ -195,7 +196,7 @@ public class DirectoryExtensionsTests
         Directory.GetFileSystemEntries(tempDir.Path).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void Reset_NonExistent_Test()
     {
         // Arrange
@@ -210,7 +211,7 @@ public class DirectoryExtensionsTests
         Directory.GetFileSystemEntries(dirPath).Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void TryDelete_Test()
     {
         // Arrange
@@ -224,7 +225,7 @@ public class DirectoryExtensionsTests
         Directory.Exists(tempDir.Path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryDelete_NonExisting_Test()
     {
         // Act
@@ -236,7 +237,7 @@ public class DirectoryExtensionsTests
         result.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryDelete_NonEmpty_Test()
     {
         // Arrange
@@ -251,7 +252,7 @@ public class DirectoryExtensionsTests
         Directory.Exists(tempDir.Path).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void TryDelete_NonEmpty_Recursive_Test()
     {
         // Arrange

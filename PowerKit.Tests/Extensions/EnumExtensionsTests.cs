@@ -1,7 +1,6 @@
 using System;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
@@ -13,7 +12,7 @@ file enum TestEnum
 
 public class EnumExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ParseOrNull_Test()
     {
         // Act & assert
@@ -24,7 +23,7 @@ public class EnumExtensionsTests
         Enum.ParseOrNull<TestEnum>(null).Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void ParseOrDefault_Test()
     {
         // Act & assert

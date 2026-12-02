@@ -2,13 +2,12 @@ using System;
 using System.Security.Cryptography;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class HashAlgorithmExtensionsTests
 {
-    [Fact]
+    [Test]
     public void ComputeHash_Test()
     {
         // Arrange

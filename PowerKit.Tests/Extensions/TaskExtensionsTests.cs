@@ -2,13 +2,12 @@ using System;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class TaskExtensionsTests
 {
-    [Fact]
+    [Test]
     public async Task Catch_ReturnsFaultException_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class TaskExtensionsTests
         exception!.InnerException.Should().BeOfType<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public async Task Catch_SuccessfulTask_ReturnsNull_Test()
     {
         // Arrange
@@ -37,7 +36,7 @@ public class TaskExtensionsTests
         exception.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public async Task Select_NonGenericTask_Test()
     {
         // Arrange
@@ -50,7 +49,7 @@ public class TaskExtensionsTests
         result.Should().Be(42);
     }
 
-    [Fact]
+    [Test]
     public async Task Select_NonGenericTask_FaultedTask_PropagatesException_Test()
     {
         // Arrange
@@ -70,7 +69,7 @@ public class TaskExtensionsTests
         invoked.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public async Task Select_GenericTask_Test()
     {
         // Arrange
@@ -83,7 +82,7 @@ public class TaskExtensionsTests
         result.Should().Be("42");
     }
 
-    [Fact]
+    [Test]
     public async Task Catch_DoesNotRaiseUnobservedTaskException_Test()
     {
         // Arrange

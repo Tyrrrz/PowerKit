@@ -3,13 +3,12 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class ThrottleLockTests
 {
-    [Fact]
+    [Test]
     public async Task WaitAsync_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class ThrottleLockTests
         stopwatch.Elapsed.Should().BeGreaterThanOrEqualTo(2 * TimeSpan.FromMilliseconds(50));
     }
 
-    [Fact]
+    [Test]
     public async Task WaitAsync_Cancellation_Test()
     {
         // Arrange

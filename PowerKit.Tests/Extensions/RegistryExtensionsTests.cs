@@ -3,17 +3,17 @@ using System.Runtime.Versioning;
 using AwesomeAssertions;
 using Microsoft.Win32;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class RegistryExtensionsTests
 {
-    [SkippableFact]
+    [Test]
     [SupportedOSPlatform("windows")]
     public void OpenKey_Test()
     {
-        Skip.IfNot(OperatingSystem.IsWindows());
+        if (!(OperatingSystem.IsWindows()))
+            Skip.Test("Not applicable in this environment.");
 
         // Act
         using var key = RegistryHive.CurrentUser.OpenKey(RegistryView.Default);
@@ -23,11 +23,12 @@ public class RegistryExtensionsTests
         key.Name.Should().Be(Registry.CurrentUser.Name);
     }
 
-    [SkippableFact]
+    [Test]
     [SupportedOSPlatform("windows")]
     public void ContainsSubKey_Exists_Test()
     {
-        Skip.IfNot(OperatingSystem.IsWindows());
+        if (!(OperatingSystem.IsWindows()))
+            Skip.Test("Not applicable in this environment.");
 
         // Arrange
         using var key = Registry.CurrentUser.OpenSubKey("Software", true)!;
@@ -46,11 +47,12 @@ public class RegistryExtensionsTests
         }
     }
 
-    [SkippableFact]
+    [Test]
     [SupportedOSPlatform("windows")]
     public void ContainsSubKey_NotExists_Test()
     {
-        Skip.IfNot(OperatingSystem.IsWindows());
+        if (!(OperatingSystem.IsWindows()))
+            Skip.Test("Not applicable in this environment.");
 
         // Arrange
         using var key = Registry.CurrentUser.OpenSubKey("Software", false)!;

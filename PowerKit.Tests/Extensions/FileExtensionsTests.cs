@@ -3,13 +3,12 @@ using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class FileExtensionsTests
 {
-    [Fact]
+    [Test]
     public void TryDelete_Test()
     {
         // Arrange
@@ -23,7 +22,7 @@ public class FileExtensionsTests
         File.Exists(tempFile.Path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void TryDelete_NonExisting_Test()
     {
         // Act
@@ -33,7 +32,7 @@ public class FileExtensionsTests
         result.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void CheckWriteAccess_Test()
     {
         // Arrange
@@ -46,11 +45,12 @@ public class FileExtensionsTests
         result.Should().BeTrue();
     }
 
-    [SkippableFact]
+    [Test]
     public void CheckWriteAccess_ReadOnly_Test()
     {
         // Privileged processes can write to read-only files on Unix
-        Skip.If(Environment.IsPrivilegedProcess);
+        if (Environment.IsPrivilegedProcess)
+            Skip.Test("Not applicable in this environment.");
 
         // Arrange
         using var tempFile = TempFile.Create();
@@ -76,7 +76,7 @@ public class FileExtensionsTests
         }
     }
 
-    [Fact]
+    [Test]
     public void CheckWriteAccess_NonExistent_Test()
     {
         // Arrange
@@ -91,7 +91,7 @@ public class FileExtensionsTests
         File.Exists(path).Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Contains_Found_Test()
     {
         // Arrange
@@ -105,7 +105,7 @@ public class FileExtensionsTests
         result.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Contains_NotFound_Test()
     {
         // Arrange
@@ -119,7 +119,7 @@ public class FileExtensionsTests
         result.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_WithOffset_Test()
     {
         // Arrange
@@ -133,7 +133,7 @@ public class FileExtensionsTests
         bytes.Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_WithOffset_AtEndOfFile_Test()
     {
         // Arrange
@@ -147,7 +147,7 @@ public class FileExtensionsTests
         bytes.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_WithOffset_PastEndOfFile_Test()
     {
         // Arrange
@@ -159,7 +159,7 @@ public class FileExtensionsTests
         bytes.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void ReadAllBytes_WithOffsetAndLength_Test()
     {
         // Arrange
@@ -173,7 +173,7 @@ public class FileExtensionsTests
         bytes.Should().Equal(2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_WithOffset_Test()
     {
         // Arrange
@@ -187,7 +187,7 @@ public class FileExtensionsTests
         bytes.Should().Equal(3, 4, 5);
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_WithOffset_AtEndOfFile_Test()
     {
         // Arrange
@@ -201,7 +201,7 @@ public class FileExtensionsTests
         bytes.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_WithOffset_PastEndOfFile_Test()
     {
         // Arrange
@@ -213,7 +213,7 @@ public class FileExtensionsTests
         bytes.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task ReadAllBytesAsync_WithOffsetAndLength_Test()
     {
         // Arrange
@@ -227,7 +227,7 @@ public class FileExtensionsTests
         bytes.Should().Equal(2, 3, 4);
     }
 
-    [Fact]
+    [Test]
     public async Task WriteAllZeroes_Test()
     {
         // Arrange

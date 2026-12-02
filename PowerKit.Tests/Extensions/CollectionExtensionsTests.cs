@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class CollectionExtensionsTests
 {
-    [Fact]
+    [Test]
     public void AddRange_Test()
     {
         // Arrange
@@ -20,7 +19,7 @@ public class CollectionExtensionsTests
         collection.Should().Equal(1, 2, 3, 4, 5, 6);
     }
 
-    [Fact]
+    [Test]
     public void AddRange_SameCollection_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class CollectionExtensionsTests
         collection.Should().Equal(1, 2, 3, 1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void RemoveAll_Test()
     {
         // Arrange
@@ -47,7 +46,7 @@ public class CollectionExtensionsTests
         collection.Should().Equal(1, 3, 5);
     }
 
-    [Fact]
+    [Test]
     public void RemoveRange_Test()
     {
         // Arrange
@@ -60,7 +59,7 @@ public class CollectionExtensionsTests
         collection.Should().Equal(1, 3, 5);
     }
 
-    [Fact]
+    [Test]
     public void RemoveRange_SameCollection_Test()
     {
         // Arrange

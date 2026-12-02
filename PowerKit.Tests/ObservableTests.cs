@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class ObservableTests
 {
-    [Fact]
+    [Test]
     public void Observable_Create_Subscribe_Test()
     {
         // Arrange
@@ -27,7 +26,7 @@ public class ObservableTests
         subscribed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_OnNext_Test()
     {
         // Arrange
@@ -48,7 +47,7 @@ public class ObservableTests
         received.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_OnError_Test()
     {
         // Arrange
@@ -67,7 +66,7 @@ public class ObservableTests
         receivedError!.Message.Should().Be("test error");
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_OnCompleted_Test()
     {
         // Arrange
@@ -85,7 +84,7 @@ public class ObservableTests
         completed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_Dispose_Test()
     {
         // Arrange
@@ -113,7 +112,7 @@ public class ObservableTests
         received.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_Dispose_AfterOnCompleted_NoDoubleDispose_Test()
     {
         // Arrange
@@ -140,7 +139,7 @@ public class ObservableTests
         disposeCount.Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_Dispose_NoEventAfterDispose_Test()
     {
         // Arrange
@@ -171,7 +170,7 @@ public class ObservableTests
         completedCalled.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void Observable_CreateSynchronized_OnNext_Test()
     {
         // Arrange
@@ -192,7 +191,7 @@ public class ObservableTests
         received.Should().Equal(1, 2, 3);
     }
 
-    [Fact]
+    [Test]
     public void Observable_CreateSynchronized_ThreadSafe_Test()
     {
         // Arrange
@@ -231,7 +230,7 @@ public class ObservableTests
         received.Should().HaveCount(threadCount * valuesPerThread);
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_AutoDetach_OnNext_Throw_DisposesSource_Test()
     {
         // Arrange: the subscribe callback emits 5 items synchronously; the observer
@@ -270,7 +269,7 @@ public class ObservableTests
         received.Should().Equal(1, 2);
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_AutoDetach_OnError_Throw_DisposesSource_Test()
     {
         // Arrange
@@ -291,7 +290,7 @@ public class ObservableTests
         disposed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_AutoDetach_OnCompleted_Throw_DisposesSource_Test()
     {
         // Arrange
@@ -312,7 +311,7 @@ public class ObservableTests
         disposed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_AutoDetach_SuccessfulOnError_DisposesSource_Test()
     {
         // Arrange
@@ -330,7 +329,7 @@ public class ObservableTests
         disposed.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void Observable_Create_AutoDetach_SuccessfulOnCompleted_DisposesSource_Test()
     {
         // Arrange

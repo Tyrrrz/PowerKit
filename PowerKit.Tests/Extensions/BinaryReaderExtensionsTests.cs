@@ -2,13 +2,12 @@ using System.IO;
 using System.Text;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class BinaryReaderExtensionsTests
 {
-    [Fact]
+    [Test]
     public void IsEndOfStream_Test()
     {
         // Arrange
@@ -22,7 +21,7 @@ public class BinaryReaderExtensionsTests
         reader.IsEndOfStream.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void IsEndOfStream_Empty_Test()
     {
         // Arrange
@@ -33,7 +32,7 @@ public class BinaryReaderExtensionsTests
         reader.IsEndOfStream.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void ReadNullTerminatedString_Test()
     {
         // Arrange
@@ -48,7 +47,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be("hello");
     }
 
-    [Fact]
+    [Test]
     public void ReadNullTerminatedString_Empty_Test()
     {
         // Arrange
@@ -63,7 +62,7 @@ public class BinaryReaderExtensionsTests
         result.Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void SkipPadding_Test()
     {
         // Arrange - 1 byte of data, then 3 padding bytes, then 1 more byte
@@ -80,7 +79,7 @@ public class BinaryReaderExtensionsTests
         stream.Position.Should().Be(4);
     }
 
-    [Fact]
+    [Test]
     public void SkipPadding_AlreadyAligned_Test()
     {
         // Arrange
@@ -95,7 +94,7 @@ public class BinaryReaderExtensionsTests
         stream.Position.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void SkipZeroes_Test()
     {
         // Arrange
@@ -111,7 +110,7 @@ public class BinaryReaderExtensionsTests
         reader.ReadByte().Should().Be(1);
     }
 
-    [Fact]
+    [Test]
     public void SkipZeroes_WithMaxLength_Test()
     {
         // Arrange
@@ -127,7 +126,7 @@ public class BinaryReaderExtensionsTests
         reader.ReadByte().Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void SkipZeroes_AllZeroes_Test()
     {
         // Arrange
@@ -142,7 +141,7 @@ public class BinaryReaderExtensionsTests
         stream.Position.Should().Be(3);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt16BigEndian_Test()
     {
         // Arrange
@@ -157,7 +156,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x0102);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt16LittleEndian_Test()
     {
         // Arrange
@@ -172,7 +171,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x0102);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt16BigEndian_Test()
     {
         // Arrange
@@ -187,7 +186,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be((ushort)0xFFFE);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt16LittleEndian_Test()
     {
         // Arrange
@@ -202,7 +201,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be((ushort)0xFFFE);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt32BigEndian_Test()
     {
         // Arrange
@@ -217,7 +216,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x01020304);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt32LittleEndian_Test()
     {
         // Arrange
@@ -232,7 +231,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x01020304);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt32BigEndian_Test()
     {
         // Arrange
@@ -247,7 +246,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0xFFFEFDFCu);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt32LittleEndian_Test()
     {
         // Arrange
@@ -262,7 +261,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0xFFFEFDFCu);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt64BigEndian_Test()
     {
         // Arrange
@@ -277,7 +276,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x0102030405060708L);
     }
 
-    [Fact]
+    [Test]
     public void ReadInt64LittleEndian_Test()
     {
         // Arrange
@@ -292,7 +291,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0x0102030405060708L);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt64BigEndian_Test()
     {
         // Arrange
@@ -307,7 +306,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0xFFFEFDFCFBFAF9F8uL);
     }
 
-    [Fact]
+    [Test]
     public void ReadUInt64LittleEndian_Test()
     {
         // Arrange
@@ -322,7 +321,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(0xFFFEFDFCFBFAF9F8uL);
     }
 
-    [Fact]
+    [Test]
     public void ReadSingleBigEndian_Test()
     {
         // Arrange — IEEE 754 big-endian bytes for 1.0f: 0x3F800000
@@ -337,7 +336,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(1.0f);
     }
 
-    [Fact]
+    [Test]
     public void ReadSingleLittleEndian_Test()
     {
         // Arrange — IEEE 754 little-endian bytes for 1.0f: 0x3F800000 reversed
@@ -352,7 +351,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(1.0f);
     }
 
-    [Fact]
+    [Test]
     public void ReadDoubleBigEndian_Test()
     {
         // Arrange — IEEE 754 big-endian bytes for 1.0d: 0x3FF0000000000000
@@ -367,7 +366,7 @@ public class BinaryReaderExtensionsTests
         result.Should().Be(1.0d);
     }
 
-    [Fact]
+    [Test]
     public void ReadDoubleLittleEndian_Test()
     {
         // Arrange — IEEE 754 little-endian bytes for 1.0d: 0x3FF0000000000000 reversed

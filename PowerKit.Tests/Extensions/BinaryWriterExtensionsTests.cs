@@ -2,13 +2,12 @@ using System.IO;
 using System.Text;
 using AwesomeAssertions;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace PowerKit.Tests.Extensions;
 
 public class BinaryWriterExtensionsTests
 {
-    [Fact]
+    [Test]
     public void SkipPadding_Test()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x01, 0x00, 0x00, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void SkipPadding_AlreadyAligned_Test()
     {
         // Arrange
@@ -40,7 +39,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().BeEmpty();
     }
 
-    [Fact]
+    [Test]
     public void WriteNullTerminatedString_Test()
     {
         // Arrange
@@ -54,7 +53,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal("hello\0"u8.ToArray());
     }
 
-    [Fact]
+    [Test]
     public void WriteNullTerminatedString_Empty_Test()
     {
         // Arrange
@@ -68,7 +67,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_Int16_Test()
     {
         // Arrange
@@ -82,7 +81,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x01, 0x02);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_UInt16_Test()
     {
         // Arrange
@@ -96,7 +95,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xFF, 0xFE);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_Int32_Test()
     {
         // Arrange
@@ -110,7 +109,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x01, 0x02, 0x03, 0x04);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_UInt32_Test()
     {
         // Arrange
@@ -124,7 +123,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xFF, 0xFE, 0xFD, 0xFC);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_Int64_Test()
     {
         // Arrange
@@ -138,7 +137,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_UInt64_Test()
     {
         // Arrange
@@ -152,7 +151,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9, 0xF8);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_Single_Test()
     {
         // Arrange — IEEE 754 big-endian bytes for 1.0f: 0x3F800000
@@ -166,7 +165,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x3F, 0x80, 0x00, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void WriteBigEndian_Double_Test()
     {
         // Arrange — IEEE 754 big-endian bytes for 1.0d: 0x3FF0000000000000
@@ -180,7 +179,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x3F, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_Int16_Test()
     {
         // Arrange
@@ -194,7 +193,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x02, 0x01);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_UInt16_Test()
     {
         // Arrange
@@ -208,7 +207,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xFE, 0xFF);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_Int32_Test()
     {
         // Arrange
@@ -222,7 +221,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x04, 0x03, 0x02, 0x01);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_UInt32_Test()
     {
         // Arrange
@@ -236,7 +235,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xFC, 0xFD, 0xFE, 0xFF);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_Int64_Test()
     {
         // Arrange
@@ -250,7 +249,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_UInt64_Test()
     {
         // Arrange
@@ -264,7 +263,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_Single_Test()
     {
         // Arrange — IEEE 754 little-endian bytes for 1.0f: 0x3F800000 reversed
@@ -278,7 +277,7 @@ public class BinaryWriterExtensionsTests
         stream.ToArray().Should().Equal(0x00, 0x00, 0x80, 0x3F);
     }
 
-    [Fact]
+    [Test]
     public void WriteLittleEndian_Double_Test()
     {
         // Arrange — IEEE 754 little-endian bytes for 1.0d: 0x3FF0000000000000 reversed

@@ -1,12 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 
 namespace PowerKit.Tests;
 
 public class SpanPoolTests
 {
-    [Fact]
+    [Test]
     public void Rent_Test()
     {
         // Arrange
@@ -19,7 +18,7 @@ public class SpanPoolTests
         owner.Span.Length.Should().Be(16);
     }
 
-    [Fact]
+    [Test]
     public void Rent_Dispose_Test()
     {
         // Arrange
