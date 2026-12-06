@@ -18,14 +18,25 @@ public static class TaskExtensions
         /// The condition is checked before the first delay.
         /// </summary>
         public static async Task DelayUntil(
-            Func<bool> condition,
+            Func<Task<bool>> condition,
             TimeSpan pollInterval,
             CancellationToken cancellationToken = default
         )
         {
-            while (!condition())
+            while (!await condition().ConfigureAwait(false))
                 await Task.Delay(pollInterval, cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// Repeatedly waits for <paramref name="pollInterval" /> using <see cref="Task.Delay(TimeSpan, CancellationToken)" />
+        /// until <paramref name="condition" /> returns <see langword="true" />.
+        /// The condition is checked before the first delay.
+        /// </summary>
+        public static Task DelayUntil(
+            Func<bool> condition,
+            TimeSpan pollInterval,
+            CancellationToken cancellationToken = default
+        ) => Task.DelayUntil(() => Task.FromResult(condition()), pollInterval, cancellationToken);
 
         /// <summary>
         /// Repeatedly checks <paramref name="condition" /> with a poll interval of 50 milliseconds.
