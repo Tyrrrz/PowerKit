@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit.Extensions;
@@ -7,6 +9,46 @@ namespace PowerKit.Tests.Extensions;
 
 public class TaskExtensionsTests
 {
+    [Test]
+    public async Task DelayUntil_ConditionAlreadyMet_Test()
+    {
+        // Act
+        var task = Task.DelayUntil(() => true);
+
+        // Assert
+        task.IsCompletedSuccessfully.Should().BeTrue();
+        await task;
+    }
+
+    [Test]
+    public async Task DelayUntil_DefaultPollInterval_Test()
+    {
+        // Arrange
+        var checks = 0;
+        var stopwatch = Stopwatch.StartNew();
+
+        // Act
+        await Task.DelayUntil(() => ++checks == 2);
+
+        // Assert
+        checks.Should().Be(2);
+        stopwatch.Elapsed.Should().BeGreaterThanOrEqualTo(TimeSpan.FromMilliseconds(40));
+    }
+
+    [Test]
+    public async Task DelayUntil_DefaultPollInterval_ForwardsCancellation_Test()
+    {
+        // Arrange
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+
+        // Act
+        Func<Task> act = () => Task.DelayUntil(() => false, cancellation.Token);
+
+        // Assert
+        await act.Should().ThrowAsync<OperationCanceledException>();
+    }
+
     [Test]
     public async Task Catch_ReturnsFaultException_Test()
     {

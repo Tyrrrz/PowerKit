@@ -26,6 +26,15 @@ public static class TaskExtensions
             while (!condition())
                 await Task.Delay(pollInterval, cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// Repeatedly checks <paramref name="condition" /> with a poll interval of 50 milliseconds.
+        /// The condition is checked before the first delay.
+        /// </summary>
+        public static Task DelayUntil(
+            Func<bool> condition,
+            CancellationToken cancellationToken = default
+        ) => Task.DelayUntil(condition, TimeSpan.FromMilliseconds(50), cancellationToken);
     }
 
     extension(Task task)
