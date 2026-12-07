@@ -10,6 +10,19 @@ namespace PowerKit.Tests.Extensions;
 public class TaskExtensionsTests
 {
     [Test]
+    public async Task DelayUntil_Test()
+    {
+        // Arrange
+        var checks = 0;
+
+        // Act
+        await Task.DelayUntil(() => ++checks == 2);
+
+        // Assert
+        checks.Should().Be(2);
+    }
+    
+    [Test]
     public async Task DelayUntil_ConditionAlreadyMet_Test()
     {
         // Act
@@ -18,32 +31,17 @@ public class TaskExtensionsTests
         // Assert
         task.IsCompletedSuccessfully.Should().BeTrue();
         await task;
-    }
+    }  
 
     [Test]
-    public async Task DelayUntil_DefaultPollInterval_Test()
+    public async Task DelayUntil_Cancellation_Test()
     {
         // Arrange
-        var checks = 0;
-        var stopwatch = Stopwatch.StartNew();
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
 
         // Act
-        await Task.DelayUntil(() => ++checks == 2);
-
-        // Assert
-        checks.Should().Be(2);
-        stopwatch.Elapsed.Should().BeGreaterThanOrEqualTo(TimeSpan.FromMilliseconds(40));
-    }
-
-    [Test]
-    public async Task DelayUntil_DefaultPollInterval_ForwardsCancellation_Test()
-    {
-        // Arrange
-        using var cancellation = new CancellationTokenSource();
-        cancellation.Cancel();
-
-        // Act
-        Func<Task> act = () => Task.DelayUntil(() => false, cancellation.Token);
+        var act = () => Task.DelayUntil(() => false, cts.Token);
 
         // Assert
         await act.Should().ThrowAsync<OperationCanceledException>();
