@@ -14,6 +14,7 @@ public static class TaskExtensions
     {
         /// <summary>
         /// Waits until <paramref name="isDoneAsync" /> returns <see langword="true" />.
+        /// Polling intervals below one millisecond are clamped to one millisecond.
         /// </summary>
         public static async Task DelayUntil(
             Func<Task<bool>> isDoneAsync,
@@ -21,6 +22,9 @@ public static class TaskExtensions
             CancellationToken cancellationToken = default
         )
         {
+            if (pollInterval < TimeSpan.FromMilliseconds(1))
+                pollInterval = TimeSpan.FromMilliseconds(1);
+
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -33,6 +37,7 @@ public static class TaskExtensions
 
         /// <summary>
         /// Waits until <paramref name="isDone" /> returns <see langword="true" />.
+        /// Polling intervals below one millisecond are clamped to one millisecond.
         /// </summary>
         public static Task DelayUntil(
             Func<bool> isDone,
