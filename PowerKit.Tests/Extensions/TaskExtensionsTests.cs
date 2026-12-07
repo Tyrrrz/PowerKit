@@ -21,7 +21,7 @@ public class TaskExtensionsTests
         // Assert
         checks.Should().Be(2);
     }
-    
+
     [Test]
     public async Task DelayUntil_ConditionAlreadyMet_Test()
     {
