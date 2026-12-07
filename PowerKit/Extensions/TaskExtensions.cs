@@ -21,8 +21,14 @@ public static class TaskExtensions
             CancellationToken cancellationToken = default
         )
         {
-            while (!await isDoneAsync().ConfigureAwait(false))
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (await isDoneAsync().ConfigureAwait(false))
+                    return;
+
                 await Task.Delay(pollInterval, cancellationToken).ConfigureAwait(false);
+            }
         }
 
         /// <summary>
