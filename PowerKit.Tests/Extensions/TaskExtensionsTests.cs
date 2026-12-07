@@ -31,7 +31,7 @@ public class TaskExtensionsTests
         // Assert
         task.IsCompletedSuccessfully.Should().BeTrue();
         await task;
-    }  
+    }
 
     [Test]
     public async Task DelayUntil_Cancellation_Test()
