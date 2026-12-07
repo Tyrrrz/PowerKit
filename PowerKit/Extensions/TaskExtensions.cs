@@ -1,5 +1,6 @@
 #if !NETFRAMEWORK || NET45_OR_GREATER
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace PowerKit.Extensions;
@@ -9,6 +10,50 @@ namespace PowerKit.Extensions;
 /// </summary>
 public static class TaskExtensions
 {
+    extension(Task)
+    {
+        /// <summary>
+        /// Waits until <paramref name="isDoneAsync" /> returns <see langword="true" />.
+        /// Polling intervals below one millisecond are clamped to one millisecond.
+        /// </summary>
+        public static async Task DelayUntil(
+            Func<Task<bool>> isDoneAsync,
+            TimeSpan pollInterval,
+            CancellationToken cancellationToken = default
+        )
+        {
+            if (pollInterval < TimeSpan.FromMilliseconds(1))
+                pollInterval = TimeSpan.FromMilliseconds(1);
+
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (await isDoneAsync().ConfigureAwait(false))
+                    return;
+
+                await Task.Delay(pollInterval, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        /// <summary>
+        /// Waits until <paramref name="isDone" /> returns <see langword="true" />.
+        /// Polling intervals below one millisecond are clamped to one millisecond.
+        /// </summary>
+        public static Task DelayUntil(
+            Func<bool> isDone,
+            TimeSpan pollInterval,
+            CancellationToken cancellationToken = default
+        ) => Task.DelayUntil(() => Task.FromResult(isDone()), pollInterval, cancellationToken);
+
+        /// <summary>
+        /// Waits until <paramref name="isDone" /> returns <see langword="true" />.
+        /// </summary>
+        public static Task DelayUntil(
+            Func<bool> isDone,
+            CancellationToken cancellationToken = default
+        ) => Task.DelayUntil(isDone, TimeSpan.FromMilliseconds(50), cancellationToken);
+    }
+
     extension(Task task)
     {
         /// <summary>
